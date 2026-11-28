@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Для моєї киці — питання, обійми й цьомчики 💗</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg1: #ffe4f1;
+        --bg2: #e8ddff;
+        --card: rgba(255, 250, 255, 0.88);
+        --ink: #512744;
+        --mute: #986b91;
+        --pink: #f052a0;
+        --soft: #f9e8f5;
+        --line: #f4c5e3;
+        --sh: rgba(174, 91, 166, 0.2);
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg1: #21172d;
+          --bg2: #35213e;
+          --card: rgba(58, 37, 65, 0.92);
+          --ink: #fff0fa;
+          --mute: #d5a9cc;
+          --pink: #ff79b8;
+          --soft: #4a304f;
+          --line: #694565;
+          --sh: rgba(255, 111, 168, 0.2);
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="light"] {
+        --bg1: #ffe4f1;
+        --bg2: #e8ddff;
+        --card: rgba(255, 250, 255, 0.88);
+        --ink: #512744;
+        --mute: #986b91;
+        --pink: #f052a0;
+        --soft: #f9e8f5;
+        --line: #f4c5e3;
+        --sh: rgba(174, 91, 166, 0.2);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        font-family: "Nunito", system-ui, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(
+            circle at 12% 8%,
+            rgba(255, 255, 255, 0.78),
+            transparent 28%
+          ),
+          linear-gradient(145deg, var(--bg1), var(--bg2));
+        background-attachment: fixed;
+        min-height: 100vh;
+        font-size: 18px;
+        line-height: 1.55;
+        overflow-x: hidden;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: 0;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--pink);
+        outline-offset: 3px;
+      }
+      #bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .fl {
+        position: absolute;
+        bottom: -40px;
+        opacity: 0.55;
+        animation: up linear forwards;
+      }
+      @keyframes up {
+        to {
+          transform: translateY(-115vh) rotate(25deg);
+          opacity: 0;
+        }
+      }
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 28px 18px 76px;
+      }
+      header {
+        text-align: center;
+        padding: 26px 0 20px;
+      }
+      header .big {
+        font-family: "Pacifico", cursive;
+        font-size: clamp(44px, 13vw, 76px);
+        line-height: 1.1;
+        color: var(--pink);
+        text-shadow: 0 4px 0 var(--soft);
+      }
+      header p {
+        margin-top: 12px;
+        color: var(--mute);
+        font-weight: 600;
+      }
+      .beat {
+        display: inline-block;
+        animation: beat 1.3s infinite;
+      }
+      @keyframes beat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        15% {
+          transform: scale(1.25);
+        }
+        30% {
+          transform: scale(1);
+        }
+        45% {
+          transform: scale(1.18);
+        }
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        margin: 18px 0 22px;
+      }
+      .chip {
+        padding: 9px 16px;
+        border-radius: 99px;
+        background: var(--card);
+        border: 2px solid var(--line);
+        font-weight: 700;
+        color: var(--mute);
+        transition: 0.2s;
+        box-shadow: 0 5px 14px var(--sh);
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--pink);
+        border-color: var(--pink);
+        color: #fff;
+        transform: scale(1.05);
+      }
+      .card {
+        background: var(--card);
+        border-radius: 30px;
+        padding: 32px 24px 24px;
+        box-shadow: 0 18px 48px var(--sh);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(14px);
+        animation: cardIn 0.7s both;
+        text-align: center;
+      }
+      .card .em {
+        font-size: 44px;
+      }
+      #txt {
+        font-size: clamp(20px, 5.4vw, 25px);
+        font-weight: 700;
+        min-height: 6.2em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 2px;
+        transition:
+          opacity 0.25s,
+          transform 0.25s;
+      }
+      #txt.out {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      .cnt {
+        color: var(--mute);
+        font-size: 14px;
+        font-weight: 700;
+        min-height: 1.4em;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 16px;
+      }
+      .btn {
+        padding: 14px 22px;
+        border-radius: 99px;
+        background: var(--pink);
+        color: #fff;
+        font-weight: 800;
+        box-shadow: 0 6px 0 #d63c7c;
+        transition:
+          transform 0.16s,
+          box-shadow 0.16s,
+          filter 0.16s;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn:hover {
+        filter: brightness(1.06);
+        transform: translateY(-2px);
+      }
+      .btn:active {
+        transform: translateY(3px) scale(0.97);
+        box-shadow: 0 1px 0 #d63c7c;
+      }
+      .btn.alt {
+        background: var(--soft);
+        color: var(--ink);
+        box-shadow: 0 6px 0 var(--line);
+      }
+      .btn.alt:active {
+        box-shadow: 0 1px 0 var(--line);
+      }
+      .btn.on {
+        background: #ffd23f;
+        color: #5a2140;
+        box-shadow: 0 6px 0 #d9a900;
+      }
+      h2 {
+        font-family: "Pacifico", cursive;
+        font-weight: 400;
+        font-size: 28px;
+        color: var(--pink);
+        text-align: center;
+        margin-bottom: 14px;
+      }
+      .box {
+        margin-top: 30px;
+        background: var(--card);
+        border-radius: 28px;
+        padding: 26px 20px;
+        border: 1px solid var(--line);
+        box-shadow: 0 14px 34px var(--sh);
+        backdrop-filter: blur(14px);
+        animation: cardIn 0.7s both;
+        text-align: center;
+      }
+      #favs {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+        text-align: left;
+      }
+      #favs li {
+        background: var(--soft);
+        border-radius: 16px;
+        padding: 12px 14px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        justify-content: space-between;
+        font-weight: 700;
+      }
+      #favs li button {
+        background: none;
+        font-size: 20px;
+        flex: none;
+      }
+      .empty {
+        color: var(--mute);
+        font-weight: 600;
+      }
+      .hugs {
+        font-size: 54px;
+        font-weight: 800;
+        color: var(--pink);
+        line-height: 1;
+      }
+      #ask {
+        position: relative;
+        height: 130px;
+        margin-top: 14px;
+      }
+      #ask .btn {
+        position: absolute;
+        top: 30px;
+        transition:
+          left 0.25s,
+          top 0.25s,
+          transform 0.25s;
+      }
+      #yes {
+        left: calc(50% - 120px);
+      }
+      #no {
+        left: calc(50% + 14px);
+        background: #b9a0ad;
+        box-shadow: 0 6px 0 #8f7684;
+      }
+      #ans {
+        margin-top: 6px;
+        min-height: 30px;
+        font-weight: 800;
+        color: var(--pink);
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+        transform: translate(-50%, 30px);
+        background: var(--ink);
+        color: var(--card);
+        padding: 12px 20px;
+        border-radius: 99px;
+        font-weight: 700;
+        opacity: 0;
+        transition: 0.3s;
+        z-index: 9;
+        pointer-events: none;
+        max-width: 90vw;
+        text-align: center;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .pop {
+        position: fixed;
+        pointer-events: none;
+        z-index: 8;
+        font-size: 26px;
+        animation: pop 0.9s ease-out forwards;
+      }
+      @keyframes pop {
+        to {
+          transform: translate(var(--dx), var(--dy)) scale(1.4);
+          opacity: 0;
+        }
+      }
+      @keyframes cardIn {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      @keyframes shimmer {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 0 transparent);
+        }
+        50% {
+          filter: drop-shadow(0 0 12px rgba(240, 82, 160, 0.35));
+        }
+      }
+      @keyframes kissPop {
+        0% {
+          transform: scale(0.3) rotate(-18deg);
+          opacity: 0;
+        }
+        55% {
+          transform: scale(1.35) rotate(8deg);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1) rotate(0);
+          opacity: 1;
+        }
+      }
+      .big {
+        animation: shimmer 3s ease-in-out infinite;
+      }
+      .box h2 {
+        animation: shimmer 3.5s ease-in-out infinite;
+      }
+      .kiss-count {
+        font-size: 54px;
+        font-weight: 900;
+        color: var(--pink);
+        line-height: 1;
+      }
+      .kiss-face {
+        font-size: 42px;
+        min-height: 52px;
+        animation: kissPop 0.35s both;
+      }
+      .tiny-note {
+        color: var(--mute);
+        font-size: 14px;
+        font-weight: 700;
+        margin-top: 8px;
+      }
+
+      .question-intro {
+        color: var(--mute);
+        font-weight: 700;
+        text-align: center;
+        margin: -3px 0 16px;
+      }
+      .question-chips {
+        margin: 14px 0 18px;
+      }
+      .question-card {
+        background: linear-gradient(135deg, var(--soft), var(--card));
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 22px 16px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      }
+      .question-emoji {
+        font-size: 38px;
+        animation: beat 1.5s infinite;
+      }
+      .question-text {
+        font-size: clamp(20px, 5vw, 25px);
+        font-weight: 900;
+        min-height: 3.5em;
+        display: grid;
+        place-items: center;
+        padding: 8px 0;
+      }
+      .question-number,
+      .question-hint {
+        color: var(--mute);
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .answer-label {
+        display: block;
+        text-align: left;
+        margin: 18px 0 7px;
+        font-weight: 900;
+        color: var(--pink);
+      }
+      .question-answer {
+        width: 100%;
+        resize: vertical;
+        border: 2px solid var(--line);
+        border-radius: 17px;
+        padding: 13px 15px;
+        background: var(--card);
+        color: var(--ink);
+        font: inherit;
+        outline: none;
+      }
+      .question-answer:focus {
+        border-color: var(--pink);
+        box-shadow: 0 0 0 4px var(--sh);
+      }
+      .question-hint {
+        margin-top: 10px;
+        text-align: center;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 34px;
+        color: var(--mute);
+        font-weight: 700;
+      }
+      @media (max-width: 480px) {
+        main {
+          padding: 18px 13px 54px;
+        }
+        .card,
+        .box {
+          padding: 23px 16px 19px;
+          border-radius: 24px;
+        }
+        .row {
+          gap: 9px;
+        }
+        .btn {
+          padding: 13px 17px;
+          font-size: 15px;
+        }
+        .chip {
+          padding: 8px 13px;
+          font-size: 14px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .beat,
+        .fl {
+          animation: none;
+        }
+        #txt {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bg" aria-hidden="true"></div>
+    <main>
+      <header>
+        <div class="big">Привіт, киця <span class="beat">💗</span></div>
+        <p>
+          Тут зібрані зізнання, питання, обійми й цьомчики тільки для тебе 💗
+        </p>
+      </header>
+
+      <div class="row" style="margin: 0 0 14px">
+        <button class="btn alt" id="theme" type="button">
+          🌙 Змінити настрій
+        </button>
+      </div>
+      <div class="chips" role="group" aria-label="Настрій зізнань">
+        <button class="chip" aria-pressed="true" data-c="all">Усі</button>
+        <button class="chip" aria-pressed="false" data-c="mil">Мило 🧸</button>
+        <button class="chip" aria-pressed="false" data-c="smi">
+          Смішно 😹
+        </button>
+        <button class="chip" aria-pressed="false" data-c="rom">
+          Романтично 🌹
+        </button>
+        <button class="chip" aria-pressed="false" data-c="nij">Ніжно 🌷</button>
+      </div>
+
+      <div class="card">
+        <div class="em" id="em">💌</div>
+        <p id="txt">Натисни «Нове зізнання», кицю 💕</p>
+        <p class="cnt" id="cnt"></p>
+        <div class="row">
+          <button class="btn alt" id="prev">← Назад</button>
+          <button class="btn" id="next">Нове зізнання</button>
+        </div>
+        <div class="row">
+          <button class="btn alt" id="rnd">🎲 Випадкове</button>
+          <button class="btn alt" id="fav" aria-pressed="false">
+            ♡ В улюблене
+          </button>
+          <button class="btn alt" id="copy">📋 Скопіювати</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Обійми для киці</h2>
+        <div class="hugs" id="hugs">0</div>
+        <div class="row">
+          <button class="btn" id="hug">🤗 Обійняти</button
+          ><button class="btn alt" id="rain">💖 Дощ із сердечок</button>
+        </div>
+      </div>
+
+      <div class="box" id="kissBox">
+        <h2>Поцілунки для киці</h2>
+        <div class="kiss-face" id="kissFace" aria-live="polite">😘💋</div>
+        <div class="kiss-count" id="kisses">0</div>
+        <p class="tiny-note">Стільки цьомчиків уже прилетіло тобі 💗</p>
+        <div class="row">
+          <button class="btn" id="kiss">💋 Поцілувати</button>
+          <button class="btn alt" id="kissRain">💞 Дощ із цьомчиків</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Улюблені зізнання</h2>
+        <ul id="favs"></ul>
+        <p class="empty" id="noFav">
+          Поки порожньо. Тицьни «♡ В улюблене», і воно з’явиться тут.
+        </p>
+        <div class="row" id="favRow" hidden>
+          <button class="btn alt" id="clear">Очистити</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Одне важливе питання</h2>
+        <p style="font-weight: 800; font-size: 22px">Кицю, ти мене любиш?</p>
+        <div id="ask">
+          <button class="btn" id="yes">Так 💕</button
+          ><button class="btn" id="no">Ні</button>
+        </div>
+        <div id="ans" role="status"></div>
+      </div>
+
+      <section class="box question-box" id="questionBox">
+        <h2>Трошки романтичних питань 💌</h2>
+        <p class="question-intro">
+          Відповідай чесно, грибочку. Тут немає неправильних відповідей 💗
+        </p>
+        <div
+          class="chips question-chips"
+          role="group"
+          aria-label="Категорії питань"
+        >
+          <button class="chip q-chip" aria-pressed="true" data-qcat="rom">
+            💕 Романтичні
+          </button>
+          <button class="chip q-chip" aria-pressed="false" data-qcat="cute">
+            🎀 Милі
+          </button>
+          <button class="chip q-chip" aria-pressed="false" data-qcat="deep">
+            🌙 Про почуття
+          </button>
+          <button class="chip q-chip" aria-pressed="false" data-qcat="fun">
+            😹 Смішні
+          </button>
+          <button class="chip q-chip" aria-pressed="false" data-qcat="all">
+            ✨ Усі
+          </button>
+        </div>
+        <div class="question-card">
+          <div class="question-emoji" id="qEmoji">💗</div>
+          <p class="question-text" id="questionText">
+            Якби ми могли зараз опинитися будь-де удвох, куди б ти хотіла піти?
+          </p>
+          <p class="question-number" id="questionNumber">Питання 1</p>
+          <div class="row">
+            <button class="btn" id="newQuestion">Наступне питання 💞</button>
+            <button class="btn alt" id="randomQuestion">🎲 Випадкове</button>
+          </div>
+        </div>
+        <label class="answer-label" for="questionAnswer"
+          >Твоя відповідь, кицю 💌</label
+        >
+        <textarea
+          id="questionAnswer"
+          class="question-answer"
+          rows="3"
+          placeholder="Напиши тут свою відповідь..."
+        ></textarea>
+        <div class="row">
+          <button class="btn alt" id="saveAnswer">💾 Зберегти відповідь</button>
+          <button class="btn alt" id="clearAnswer">Очистити поле</button>
+        </div>
+        <p class="question-hint" id="answerStatus" aria-live="polite">
+          Відповіді зберігаються на цьому пристрої 💗
+        </p>
+      </section>
+
+      <footer>
+        Зроблено з любов’ю для тебе, кицю <span class="beat">💗</span>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      (function () {
+        var D = [
+          ["mil", "Киця, ти моє найтепліше місце у цілому світі 🧸"],
+          [
+            "mil",
+            "Коли ти поруч, мені одразу хочеться муркотіти разом із тобою 🐾",
+          ],
+          [
+            "mil",
+            "Ти як мій улюблений плед: з тобою тепло, затишно і не хочеться нікуди йти 🫶",
+          ],
+          ["mil", "Ти наймиліша киця на планеті, і я це офіційно заявляю 🎀"],
+          ["mil", "Мій день стає кращим, щойно я бачу твоє ім’я на екрані 💌"],
+          ["mil", "З тобою навіть звичайний вівторок схожий на свято 🎈"],
+          [
+            "smi",
+            "Кицю, я люблю тебе навіть більше, ніж останній шматок піци 🍕",
+          ],
+          [
+            "smi",
+            "Ти моя улюблена Wi-Fi-мережа: поруч із тобою зв’язок найкращий 📶💗",
+          ],
+          [
+            "smi",
+            "Я б поділилася з тобою картоплею фрі. Це справжнє кохання, киця 🍟",
+          ],
+          ["smi", "Якби любов була валютою, я б давно купив нам острів 🏝️"],
+          [
+            "smi",
+            "Ти змушуєш мене сміятися навіть тоді, коли я збиралася дутися 😹",
+          ],
+          [
+            "smi",
+            "Киця, заради тебе я готова навіть уставати рано. Майже 😴💕",
+          ],
+          [
+            "rom",
+            "Ти моя перша ранкова думка і мій останній вечірній спогад 🌙",
+          ],
+          [
+            "rom",
+            "Якби мені дали вибір серед мільйона зірок, я б усе одно знайшла тебе ✨",
+          ],
+          ["rom", "Кохати тебе — найкраще, що зі мною траплялося 🌹"],
+          ["rom", "З тобою мій дім там, де ти, киця 🏡💗"],
+          ["rom", "Я обираю тебе сьогодні, завтра і в усі наступні дні 💍"],
+          ["rom", "Твоя усмішка — мій улюблений світанок 🌅"],
+          ["nij", "Кицю, дякую, що ти є. Це вже саме по собі дивовижно 🌷"],
+          ["nij", "Ти робиш мене кращою, навіть не помічаючи цього 🤍"],
+          [
+            "nij",
+            "Мені так спокійно, коли я з тобою. Цього не передати словами 🕊️",
+          ],
+          ["nij", "Бережи себе, киця. Ти безмежно важлива для мене 💞"],
+          ["nij", "Я люблю в тобі все: і сміх, і задумливі хвилини 🌸"],
+          ["nij", "Просто знай: ти дуже-дуже кохана і потрібна 💗"],
+        ];
+        var $ = function (id) {
+            return document.getElementById(id);
+          },
+          txt = $("txt"),
+          em = $("em"),
+          cnt = $("cnt");
+        var cat = "all",
+          pool = D.slice(),
+          i = -1,
+          favs = [],
+          hugs = 0,
+          kisses = 0;
+        var E = { all: "💌", mil: "🧸", smi: "😹", rom: "🌹", nij: "🌷" };
+        function ld(k, d) {
+          try {
+            var v = localStorage.getItem(k);
+            return v ? JSON.parse(v) : d;
+          } catch (e) {
+            return d;
+          }
+        }
+        function sv(k, v) {
+          try {
+            localStorage.setItem(k, JSON.stringify(v));
+          } catch (e) {}
+        }
+        favs = ld("kf", []);
+        hugs = ld("kh", 0);
+        kisses = ld("kk", 0);
+        function toast(t) {
+          var e = $("toast");
+          e.textContent = t;
+          e.classList.add("show");
+          clearTimeout(toast.t);
+          toast.t = setTimeout(function () {
+            e.classList.remove("show");
+          }, 1800);
+        }
+        function burst(x, y, n, set) {
+          set = set || ["💗", "💖", "💕", "💘", "🌸"];
+          for (var k = 0; k < n; k++) {
+            (function () {
+              var p = document.createElement("span");
+              p.className = "pop";
+              p.textContent = set[(Math.random() * set.length) | 0];
+              p.style.left = x + "px";
+              p.style.top = y + "px";
+              var a = Math.random() * 6.283,
+                r = 60 + Math.random() * 110;
+              p.style.setProperty("--dx", Math.cos(a) * r + "px");
+              p.style.setProperty("--dy", Math.sin(a) * r - 40 + "px");
+              document.body.appendChild(p);
+              setTimeout(function () {
+                p.remove();
+              }, 950);
+            })();
+          }
+        }
+        function ctr(el) {
+          var r = el.getBoundingClientRect();
+          return [r.left + r.width / 2, r.top + r.height / 2];
+        }
+        function bst(el, n, set) {
+          var c = ctr(el);
+          burst(c[0], c[1], n, set);
+        }
+        function upFav() {
+          var on = i >= 0 && favs.indexOf(pool[i][1]) > -1,
+            b = $("fav");
+          b.textContent = on ? "♥ В улюбленому" : "♡ В улюблене";
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", String(on));
+        }
+        function show() {
+          var t = pool[i];
+          txt.classList.add("out");
+          setTimeout(function () {
+            txt.textContent = t[1];
+            txt.classList.remove("out");
+          }, 200);
+          em.textContent = E[t[0]];
+          cnt.textContent = i + 1 + " з " + pool.length;
+          upFav();
+        }
+        function next() {
+          i = (i + 1) % pool.length;
+          show();
+        }
+        $("theme").onclick = function () {
+          var root = document.documentElement;
+          var dark = root.getAttribute("data-theme") === "dark";
+          root.setAttribute("data-theme", dark ? "light" : "dark");
+          this.textContent = dark
+            ? "🌙 Змінити настрій"
+            : "☀️ Увімкнути світлу тему";
+          bst(this, 5, ["✨", "🌙", "💗"]);
+        };
+        $("next").onclick = function () {
+          next();
+          bst(this, 5);
+        };
+        $("prev").onclick = function () {
+          if (i < 0) {
+            next();
+            return;
+          }
+          i = (i - 1 + pool.length) % pool.length;
+          show();
+        };
+        $("rnd").onclick = function () {
+          var n;
+          do {
+            n = (Math.random() * pool.length) | 0;
+          } while (pool.length > 1 && n === i);
+          i = n;
+          show();
+          bst(this, 6, ["🎲", "💗", "✨"]);
+        };
+        $("copy").onclick = function () {
+          if (i < 0) {
+            toast("Спершу відкрий зізнання 💌");
+            return;
+          }
+          var t = pool[i][1];
+          function ok() {
+            toast("Скопійовано. Можеш надіслати своїй киці 💕");
+          }
+          function fb() {
+            var a = document.createElement("textarea");
+            a.value = t;
+            a.style.position = "fixed";
+            a.style.opacity = "0";
+            document.body.appendChild(a);
+            a.select();
+            try {
+              document.execCommand("copy");
+              ok();
+            } catch (e) {
+              toast("Не вдалося скопіювати");
+            }
+            a.remove();
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(t).then(ok, fb);
+          } else fb();
+        };
+        $("fav").onclick = function () {
+          if (i < 0) {
+            toast("Спершу відкрий зізнання 💌");
+            return;
+          }
+          var t = pool[i][1],
+            k = favs.indexOf(t);
+          if (k > -1) {
+            favs.splice(k, 1);
+            toast("Прибрано з улюблених");
+          } else {
+            favs.push(t);
+            toast("Додано в улюблені 💗");
+            bst(this, 8);
+          }
+          sv("kf", favs);
+          upFav();
+          rf();
+        };
+        function rf() {
+          var u = $("favs");
+          u.innerHTML = "";
+          favs.forEach(function (t) {
+            var l = document.createElement("li"),
+              s = document.createElement("span"),
+              b = document.createElement("button");
+            s.textContent = t;
+            b.textContent = "✕";
+            b.setAttribute("aria-label", "Видалити");
+            b.onclick = function () {
+              favs.splice(favs.indexOf(t), 1);
+              sv("kf", favs);
+              rf();
+              upFav();
+            };
+            l.appendChild(s);
+            l.appendChild(b);
+            u.appendChild(l);
+          });
+          $("noFav").hidden = favs.length > 0;
+          $("favRow").hidden = favs.length === 0;
+        }
+        $("clear").onclick = function () {
+          favs = [];
+          sv("kf", favs);
+          rf();
+          upFav();
+          toast("Список очищено");
+        };
+        Array.prototype.forEach.call(
+          document.querySelectorAll(".chip"),
+          function (b) {
+            b.onclick = function () {
+              cat = b.dataset.c;
+              Array.prototype.forEach.call(
+                document.querySelectorAll(".chip"),
+                function (x) {
+                  x.setAttribute("aria-pressed", String(x === b));
+                },
+              );
+              pool =
+                cat === "all"
+                  ? D.slice()
+                  : D.filter(function (d) {
+                      return d[0] === cat;
+                    });
+              i = -1;
+              next();
+            };
+          },
+        );
+        $("hug").onclick = function () {
+          hugs++;
+          $("hugs").textContent = hugs;
+          $("kisses").textContent = kisses;
+          sv("kh", hugs);
+          bst(this, 7, ["🤗", "💗", "🧸"]);
+          if (hugs % 10 === 0) toast("Уже " + hugs + " обіймів! 🥰");
+        };
+        function fl(big) {
+          var s = document.createElement("span");
+          s.className = "fl";
+          s.textContent = ["💗", "💖", "💕", "🌸", "🩷"][
+            (Math.random() * 5) | 0
+          ];
+          s.style.left = Math.random() * 100 + "%";
+          s.style.fontSize =
+            (big ? 22 + Math.random() * 26 : 14 + Math.random() * 18) + "px";
+          var d = big ? 3 + Math.random() * 2 : 8 + Math.random() * 7;
+          s.style.animationDuration = d + "s";
+          $("bg").appendChild(s);
+          setTimeout(function () {
+            s.remove();
+          }, d * 1000);
+        }
+        function rain() {
+          for (var k = 0; k < 26; k++)
+            setTimeout(function () {
+              fl(true);
+            }, k * 90);
+        }
+        $("rain").onclick = rain;
+        function kissBurst(el, count) {
+          var c = ctr(el);
+          burst(c[0], c[1], count, ["💋", "😘", "💗", "💕", "🩷"]);
+        }
+        $("kiss").onclick = function () {
+          kisses++;
+          $("kisses").textContent = kisses;
+          $("kissFace").textContent = ["😘💋", "😚💗", "💋💞", "🥰💋", "🫶💋"][
+            kisses % 5
+          ];
+          $("kissFace").style.animation = "none";
+          void $("kissFace").offsetWidth;
+          $("kissFace").style.animation = "kissPop .35s both";
+          sv("kk", kisses);
+          kissBurst(this, 10);
+          if (kisses % 10 === 0)
+            toast("Уже " + kisses + " цьомчиків! Муааа 💋");
+        };
+        $("kissRain").onclick = function () {
+          for (var k = 0; k < 30; k++) {
+            setTimeout(function () {
+              fl(true);
+            }, k * 65);
+          }
+          kissBurst(this, 22);
+          toast("Лови цілу хмару цьомчиків, кицю! 💋");
+        };
+        setInterval(function () {
+          if (!document.hidden) fl(false);
+        }, 1100);
+        var no = $("no"),
+          yes = $("yes"),
+          ask = $("ask"),
+          tries = 0,
+          msgs = [
+            "Ой, промахнулась 😼",
+            "Ще раз спробуй 😏",
+            "Кнопка втекла 🏃",
+            "Ти ж знаєш правильну відповідь 💗",
+            "Може, все-таки «Так»? 🥺",
+          ];
+        function dodge(e) {
+          if (e) e.preventDefault();
+          tries++;
+          var w = ask.clientWidth - no.offsetWidth,
+            h = ask.clientHeight - no.offsetHeight;
+          no.style.left = Math.max(0, Math.random() * w) + "px";
+          no.style.top = Math.max(0, Math.random() * h) + "px";
+          $("ans").textContent = msgs[tries % msgs.length];
+          if (tries > 3)
+            yes.style.transform =
+              "scale(" + Math.min(1.5, 1 + tries * 0.08) + ")";
+        }
+        no.addEventListener("mouseenter", dodge);
+        no.addEventListener("touchstart", dodge, { passive: false });
+        no.addEventListener("click", dodge);
+        yes.onclick = function () {
+          $("ans").textContent = "Ура! Я теж тебе люблю, кицю 💘";
+          bst(yes, 26);
+          rain();
+        };
+
+        // Романтичні питання: можна перемикати категорії та зберігати відповіді.
+        var questions = [
+          [
+            "rom",
+            "💗",
+            "Якби ми могли зараз опинитися будь-де удвох, куди б ти хотіла піти?",
+          ],
+          ["rom", "🌹", "Який момент зі мною ти хотіла б пережити ще раз?"],
+          [
+            "rom",
+            "💌",
+            "Який комплімент тобі найбільше хочеться почути від мене?",
+          ],
+          ["rom", "🌙", "Яке побачення було б для тебе ідеальним?"],
+          [
+            "rom",
+            "🫶",
+            "Що для тебе найромантичніше: обійми, поцілунки чи довгі розмови?",
+          ],
+          ["rom", "✨", "Яка пісня нагадує тобі про мене або про нас?"],
+          [
+            "rom",
+            "💞",
+            "Якби ти могла подарувати мені один спільний день, яким би він був?",
+          ],
+          ["cute", "🎀", "Яке миле прізвисько ти хотіла б, щоб я тобі дала?"],
+          ["cute", "🐻", "Що найшвидше підіймає тобі настрій?"],
+          [
+            "cute",
+            "🍓",
+            "Який маленький подарунок змусив би тебе усміхнутися?",
+          ],
+          ["cute", "☁️", "Який наш спільний затишний вечір ти уявляєш?"],
+          ["cute", "💗", "Яка моя звичка здається тобі наймилішою?"],
+          [
+            "deep",
+            "🕊️",
+            "Що допомагає тобі відчути, що тебе справді розуміють?",
+          ],
+          ["deep", "🌷", "Що для тебе означає бути поруч із людиною?"],
+          ["deep", "🤍", "Як я можу підтримати тебе, коли в тебе важкий день?"],
+          ["deep", "🌙", "Про що ти мрієш, але нечасто комусь розповідаєш?"],
+          ["deep", "💬", "Які слова тобі важливо чути від близької людини?"],
+          [
+            "fun",
+            "😹",
+            "Якби ми були персонажками мультфільму, хто б ким був?",
+          ],
+          [
+            "fun",
+            "🍕",
+            "Що обереш: безлімітні обійми чи безлімітну піцу зі мною?",
+          ],
+          ["fun", "🐈", "Якби я була котиком, як би ти мене називала?"],
+          ["fun", "🎤", "Яку пісню ми б смішно співали разом у караоке?"],
+          ["fun", "🧸", "Хто з нас швидше заснув би під час перегляду фільму?"],
+        ];
+        var qCategory = "rom",
+          qIndex = 0,
+          qPool = questions.filter(function (q) {
+            return q[0] === qCategory;
+          });
+        function showQuestion() {
+          var q = qPool[qIndex];
+          $("qEmoji").textContent = q[1];
+          $("questionText").textContent = q[2];
+          $("questionNumber").textContent =
+            "Питання " + (qIndex + 1) + " із " + qPool.length;
+          $("questionAnswer").value = "";
+          $("answerStatus").textContent =
+            "Відповіді зберігаються на цьому пристрої 💗";
+        }
+        function changeQuestionCategory(button) {
+          qCategory = button.dataset.qcat;
+          document.querySelectorAll(".q-chip").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === button));
+          });
+          qPool =
+            qCategory === "all"
+              ? questions.slice()
+              : questions.filter(function (q) {
+                  return q[0] === qCategory;
+                });
+          qIndex = 0;
+          showQuestion();
+        }
+        document.querySelectorAll(".q-chip").forEach(function (button) {
+          button.addEventListener("click", function () {
+            changeQuestionCategory(button);
+          });
+        });
+        $("newQuestion").onclick = function () {
+          qIndex = (qIndex + 1) % qPool.length;
+          showQuestion();
+          bst(this, 5, ["💗", "✨", "🌸"]);
+        };
+        $("randomQuestion").onclick = function () {
+          qIndex = Math.floor(Math.random() * qPool.length);
+          showQuestion();
+          bst(this, 7, ["🎲", "💕", "💫"]);
+        };
+        $("saveAnswer").onclick = function () {
+          var answer = $("questionAnswer").value.trim();
+          if (!answer) {
+            $("answerStatus").textContent =
+              "Спочатку напиши відповідь, кицю 🥺";
+            return;
+          }
+          var saved = ld("kq_answers", []);
+          saved.push({
+            question: qPool[qIndex][2],
+            answer: answer,
+            date: new Date().toLocaleDateString("uk-UA"),
+          });
+          sv("kq_answers", saved);
+          $("answerStatus").textContent = "Відповідь збережено 💗";
+          toast("Збережено, грибочку! 💌");
+          bst(this, 7);
+        };
+        $("clearAnswer").onclick = function () {
+          $("questionAnswer").value = "";
+          $("answerStatus").textContent = "Поле очищено 🌷";
+        };
+        showQuestion();
+
+        rf();
+        $("hugs").textContent = hugs;
+        $("kisses").textContent = kisses;
+      })();
+    </script>
+  </body>
+</html>
